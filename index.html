@@ -242,6 +242,14 @@ dialog::backdrop{background:#012346ad}
 @media(max-width:540px){#spc-official-partner .sponsor-recruitment{padding:14px 12px;margin-bottom:22px}#spc-official-partner .sponsor-recruitment h2{font-size:16px}#spc-official-partner .sponsor-recruitment-benefits{padding:11px 10px}#spc-official-partner .sponsor-recruitment-cta{font-size:13px}}
 @media(max-width:390px){#spc-official-partner .sponsor-recruitment{padding:13px 10px}#spc-official-partner .sponsor-recruitment-copy p,#spc-official-partner .sponsor-recruitment-company p{font-size:13px}}
 </style>
+<!-- Google Analytics 4（越谷メソッド）匿名の利用状況のみ計測 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YM164S9DF2"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-YM164S9DF2',{allow_google_signals:false,allow_ad_personalization_signals:false});
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -333,7 +341,7 @@ dialog::backdrop{background:#012346ad}
 <li><strong>⑤ 間違えた問題は、もう一度やってみよう</strong><span>「間違えた問題を復習」をタップ。正解できると復習リストから外れるよ。</span></li>
 </ol></section>
 <section class="guide-tip" aria-labelledby="guide-tip-title"><h3 id="guide-tip-title">🌟 上達するコツ</h3><p>答えを覚えるだけでなく、<strong>「試合ならどうする？」</strong>と考えてみよう。わからない言葉は、コーチや仲間に聞いてもOK！</p></section>
-<p class="guide-storage">【学習の記録について】今日の解答数や復習する問題は、使っているスマホやパソコンのブラウザに保存されます。別の端末には引き継がれず、ブラウザのデータを消すと記録も消えます。</p>
+<p class="guide-storage">【学習の記録について】今日の解答数や復習する問題は、使っているスマホやパソコンのブラウザに保存されます。別の端末には引き継がれず、ブラウザのデータを消すと記録も消えます。<br>【利用状況の集計について】アプリをより良くするため、Googleアナリティクスで「どの問題がよく解かれているか」などの利用状況を、個人がわからない形で集計しています。名前やパスワードなどの個人情報は送信しません。</p>
 </div></dialog>
 <dialog id="manual-dialog" aria-labelledby="manual-title"><div class="dialog-head"><h2 id="manual-title">マニュアル要点集</h2><button class="btn" onclick="closeDialog('manual-dialog')">閉じる</button></div><div class="dialog-body"><section class="manual-entry"><h3>【掟1-1】1塁走者のリード幅 ★★★</h3><p>右投手なら身長+1歩、左投手なら身長+1.5歩。左投手の方が素早い牽制ができないため大きく取れる。相手捕手・投手にプレッシャーを与え、外の真っ直ぐを狙いやすくする。</p></section><section class="manual-entry"><h3>【掟1-3】2死2ストライクの走塁 ★★★</h3><p>打者は「スイングGO」、2塁走者は「ストライクGO」。三振でチェンジになる場面では0.1秒でも速くホームへ向かうため例外なく徹底。</p></section><section class="manual-entry"><h3>【打撃3-3】追い込まれた後の意識 ★★★</h3><p>「意識は逆方向、目付けはインコース」。引っ張り意識のままだと低めの変化球に空振りするため逆方向へ。目付けをインコースにしておかないと内角速球に反応できない。</p></section><section class="manual-entry"><h3>【守備5-3】中継プレー（カットマンとトレーラー） ★★★</h3><p>カットマンは外野からの返球を直接中継。トレーラーはその頭上を越えた送球やショートバウンドをバックアップ。走者がぐるぐる回るのを防ぐ。</p></section><section class="manual-entry"><h3>【走塁4-2】ニュートラルの動き ★★★</h3><p>1塁走者がレフト前ヒット等で1・2塁間の2/3で一度緩め、ベース付近で再加速。外野手の捕球を確認して進塁かストップかを判断する原則。</p></section></div></dialog>
 
@@ -388,6 +396,64 @@ function goHome(event){if(event)event.preventDefault();startSession('normal','al
 document.querySelectorAll('dialog').forEach(dialog=>{dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}});dialog.addEventListener('close',()=>{if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});});});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){updateStats();saveRecord();}});
 window.addEventListener('DOMContentLoaded',()=>{startSession('normal','all',false);icons();});
+</script>
+<script>
+/* ===== GA4 計測（越谷メソッド）名前・パスワード等の個人情報は送信しません ===== */
+(function(){
+ var gaInit=false;
+ var modeLabel={daily:'今日の5問',trial:'はじめての体験7問',review:'間違えた問題を復習'};
+ var dialogPage={'guide-dialog':['/guide','使い方ガイド'],'manual-dialog':['/manual','マニュアル要点集'],'complete-dialog':['/result','結果画面']};
+ function send(name,params){try{if(typeof gtag==='function')gtag('event',name,params||{});}catch(e){}}
+ function vpage(path,title){send('page_view',{page_location:location.origin+path,page_title:'越谷メソッド｜'+title});}
+ function curMode(){return mode==='normal'?'分野別':(modeLabel[mode]||mode);}
+ function curCat(){return mode==='normal'?(category==='all'?'すべて':category):'-';}
+
+ var _start=startSession;
+ startSession=function(nextMode,nextCategory,focus){
+  _start.apply(this,arguments);
+  if(!gaInit)return;
+  if(focus===false){vpage('/','トップ');return;}
+  var path=mode==='normal'?'/quiz/category/'+encodeURIComponent(curCat()):'/quiz/'+mode;
+  vpage(path,mode==='normal'?'分野：'+curCat():curMode());
+  send('quiz_start',{quiz_mode:curMode(),quiz_category:curCat(),question_count:queue.length});
+ };
+
+ var _select=selectAnswer;
+ selectAnswer=function(key){
+  var q=queue[position],before=q?answers.has(q.id):true;
+  _select.apply(this,arguments);
+  if(!q||before||!answers.has(q.id))return;
+  var a=answers.get(q.id);
+  send('quiz_answer',{quiz_mode:curMode(),quiz_category:curCat(),question_id:q.id,question_category:q.category,answer_result:a.correct?'correct':'wrong',selected_choice:a.key});
+ };
+
+ var _complete=completeSession;
+ completeSession=function(){
+  var total=queue.length,ok=[...answers.values()].filter(function(a){return a.correct;}).length;
+  send('quiz_complete',{quiz_mode:curMode(),quiz_category:curCat(),question_count:total,correct_count:ok,accuracy_percent:total?Math.round(ok/total*100):0});
+  _complete.apply(this,arguments);
+ };
+
+ var _open=openDialog;
+ openDialog=function(id){
+  _open.apply(this,arguments);
+  var p=dialogPage[id];if(p)vpage(p[0],p[1]);
+ };
+
+ var _explain=showExplanation;
+ showExplanation=function(){
+  var q=queue[position];
+  _explain.apply(this,arguments);
+  if(q)send('view_explanation',{question_id:q.id,question_category:q.category});
+ };
+
+ document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('.spc-partner-link,.sponsor-recruitment-cta');
+  if(a)send('sponsor_click',{link_type:a.classList.contains('spc-partner-link')?'掲載サンプル':'スポンサー募集',link_url:a.href});
+ });
+
+ window.addEventListener('DOMContentLoaded',function(){gaInit=true;});
+})();
 </script>
 <div id="mobile-answer-actions" class="mobile-answer-actions" hidden aria-label="回答後の操作">
   <button type="button" class="mobile-explain-btn" onclick="showExplanation()"><i data-lucide="book-open" aria-hidden="true"></i> 理由を見る</button>
